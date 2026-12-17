@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maloka — Design Planning &amp; Wireframes (Desktop &amp; Mobile)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wire-bg: #f3f4f6;
+      --wire-board: #ffffff;
+      --wire-ink: #1f2937;
+      --wire-muted: #6b7280;
+      --wire-line: #cbd5e1;
+      --wire-fill: #e2e8f0;
+      --wire-fill-soft: #f1f5f9;
+      --brand-forest: #1e352b;
+      --brand-terracotta: #c86d4a;
+      --brand-oat: #f6f2eb;
+      --brand-sage: #e4ece7;
+      --brand-espresso: #261c17;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--wire-bg);
+      color: var(--wire-ink);
+      line-height: 1.5;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .doc-header {
+      background: var(--brand-forest);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+    }
+
+    .doc-header h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .doc-header p {
+      color: #d7e3dc;
+      max-width: 72ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .meta-card strong {
+      display: block;
+      color: #f3c4b0;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-block {
+      background: var(--wire-board);
+      border: 1px solid var(--wire-line);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-block h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+      color: var(--brand-forest);
+    }
+
+    .section-sub {
+      color: var(--wire-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Palette & Typography Spec */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .swatch {
+      border: 1px solid var(--wire-line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .swatch-color {
+      height: 68px;
+    }
+
+    .swatch-info {
+      padding: 0.65rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .swatch-info code {
+      display: block;
+      color: var(--wire-muted);
+      font-size: 0.78rem;
+    }
+
+    /* Wireframe Frames */
+    .wire-pair {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .frame {
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .frame-bar {
+      background: #e2e8f0;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .frame-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .w-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.75rem;
+      background: var(--wire-fill-soft);
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .w-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .w-pill {
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      background: var(--wire-fill);
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    .w-pill.active {
+      background: var(--brand-forest);
+      color: #fff;
+    }
+
+    .w-box {
+      background: var(--wire-fill-soft);
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
+    .w-box strong {
+      display: block;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .w-img {
+      background: repeating-linear-gradient(
+        -45deg,
+        #e2e8f0,
+        #e2e8f0 8px,
+        #f1f5f9 8px,
+        #f1f5f9 16px
+      );
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      min-height: 76px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .w-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .w-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .w-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .w-footer {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sitemap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+
+    .sitemap-card {
+      border: 1px solid var(--wire-line);
+      border-radius: 10px;
+      padding: 1rem;
+      background: var(--wire-fill-soft);
+    }
+
+    .sitemap-card h3 {
+      font-size: 1rem;
+      color: var(--brand-forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .sitemap-card ul {
+      padding-left: 1.1rem;
+      font-size: 0.86rem;
+      color: #475569;
+    }
+
+    @media (max-width: 820px) {
+      .wire-pair {
+        grid-template-columns: 1fr;
+      }
+      .w-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <h1>Maloka Botanical Café &amp; Roastery — Design Plan &amp; Wireframes</h1>
+      <p>Pre-coding wireframe blueprint and design system for a responsive 5-page specialty coffee roastery and greenhouse café website, designed for Desktop (1280px+), Tablet (768px–1024px), and Mobile (375px).</p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>Pages (5 Total)</strong>
+          Home, Menu, Roastery, About, Contact
+        </div>
+        <div class="meta-card">
+          <strong>Layout System</strong>
+          Flexbox (Nav, Splits, Actions) + CSS Grid (Cards, Gallery)
+        </div>
+        <div class="meta-card">
+          <strong>Typography</strong>
+          Fraunces (Display) + DM Sans (Body)
+        </div>
+        <div class="meta-card">
+          <strong>Breakpoints</strong>
+          Mobile &lt;768px · Tablet 768–1024px · Desktop &gt;1024px
+        </div>
+      </div>
+    </header>
+
+    <section class="section-block">
+      <h2>1. Color Palette &amp; Visual Tokens</h2>
+      <p class="section-sub">Defined via CSS custom properties in <code>css/styles.css</code> for consistent styling and WCAG AA+ contrast across all 5 pages.</p>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1e352b;"></div>
+          <div class="swatch-info"><strong>Forest Moss</strong><code>--color-primary: #1e352b</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#c86d4a;"></div>
+          <div class="swatch-info"><strong>Roasted Terracotta</strong><code>--color-accent: #c86d4a</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#f6f2eb;"></div>
+          <div class="swatch-info"><strong>Warm Oat</strong><code>--color-bg: #f6f2eb</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#e4ece7;"></div>
+          <div class="swatch-info"><strong>Botanical Sage</strong><code>--color-surface-alt: #e4ece7</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#261c17;"></div>
+          <div class="swatch-info"><strong>Deep Espresso</strong><code>--color-text: #261c17</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>2. Site Structure (5 Shared-Layout Pages)</h2>
+      <p class="section-sub">Every page shares the same sticky header (with active link indicator + mobile hamburger toggle), semantic <code>&lt;main&gt;</code>, and 3-column responsive footer.</p>
+      <div class="sitemap-grid">
+        <div class="sitemap-card">
+          <h3>1. Home (index.html)</h3>
+          <ul>
+            <li>Editorial split hero + CTAs</li>
+            <li>3-col Signature Highlights Grid</li>
+            <li>Roastery Philosophy Split</li>
+            <li>Testimonials &amp; Visit Banner</li>
+          </ul>
+        </div>
+        <div class="sitemap-card">
+          <h3>2. Menu (menu.html)</h3>
+          <ul>
+            <li>Page header + category filters</li>
+            <li>Responsive 3-col Menu Card Grid</li>
+            <li>Dietary &amp; allergen tags</li>
+            <li>Seasonal Tasting Flight feature</li>
+          </ul>
+        </div>
+        <div class="sitemap-card">
+          <h3>3. Roastery (roastery.html)</h3>
+          <ul>
+            <li>Single-origin harvest cards</li>
+            <li>4-step Roasting Process Flexbox</li>
+            <li>Home Brewing Guide Grid</li>
+            <li>Wholesale CTA</li>
+          </ul>
+        </div>
+        <div class="sitemap-card">
+          <h3>4. About (about.html)</h3>
+          <ul>
+            <li>Our Heritage &amp; Greenhouse story</li>
+            <li>Direct-trade Values Grid</li>
+            <li>Meet the Team cards</li>
+            <li>Café Photo Gallery Grid</li>
+          </ul>
+        </div>
+        <div class="sitemap-card">
+          <h3>5. Contact (contact.html)</h3>
+          <ul>
+            <li>Hours, Address &amp; Transit Cards</li>
+            <li>Table Reservation / Inquiry Form</li>
+            <li>Interactive Validation States</li>
+            <li>FAQ Accordion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>3. Home Page Wireframe — Desktop vs. Mobile</h2>
+      <p class="section-sub">Demonstrates how the navigation collapses to a hamburger drawer and multi-column grids stack cleanly with zero horizontal scrolling.</p>
+      <div class="wire-pair">
+        <!-- Desktop Wireframe -->
+        <div class="frame">
+          <div class="frame-bar"><span>Desktop Wireframe (index.html)</span><span>1440px</span></div>
+          <div class="frame-body">
+            <div class="w-nav">
+              <span>MALOKA [Logo]</span>
+              <div class="w-links">
+                <span class="w-pill active">Home</span>
+                <span class="w-pill">Menu</span>
+                <span class="w-pill">Roastery</span>
+                <span class="w-pill">About</span>
+                <span class="w-pill">Contact</span>
+              </div>
+            </div>
+            <div class="w-grid-2">
+              <div class="w-box">
+                <strong>Hero Headline (H1)</strong>
+                Subcopy explaining botanical café &amp; small-batch roastery.<br><br>
+                [Explore Menu] [Visit Us]
+              </div>
+              <div class="w-img">Hero Café Photo (16:9)</div>
+            </div>
+            <div class="w-box">
+              <strong>Featured Highlights (CSS Grid — 3 Columns)</strong>
+              <div class="w-grid-3" style="margin-top:0.5rem;">
+                <div class="w-box"><div class="w-img" style="min-height:48px;margin-bottom:0.4rem;">IMG</div>Card 1: Pour Over</div>
+                <div class="w-box"><div class="w-img" style="min-height:48px;margin-bottom:0.4rem;">IMG</div>Card 2: Bakery</div>
+                <div class="w-box"><div class="w-img" style="min-height:48px;margin-bottom:0.4rem;">IMG</div>Card 3: Botanicals</div>
+              </div>
+            </div>
+            <div class="w-grid-2">
+              <div class="w-img">Roastery Photo</div>
+              <div class="w-box"><strong>Philosophy Split (Flexbox)</strong>Direct-trade beans roasted weekly + CTA link to Roastery page.</div>
+            </div>
+            <div class="w-footer">
+              <span>Maloka Brand &amp; Bio</span>
+              <span>Quick Links (5 Pages)</span>
+              <span>Hours &amp; Location</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Wireframe -->
+        <div class="frame">
+          <div class="frame-bar"><span>Mobile Wireframe</span><span>375px</span></div>
+          <div class="frame-body">
+            <div class="w-nav">
+              <span>MALOKA</span>
+              <span class="w-pill">☰ Menu</span>
+            </div>
+            <div class="w-box">
+              <strong>Hero Headline (H1)</strong>
+              Subcopy + stacked buttons.<br>
+              [Explore Menu]<br>
+              [Visit Us]
+            </div>
+            <div class="w-img">Hero Photo (Full Width)</div>
+            <div class="w-stack">
+              <div class="w-box"><strong>Card 1 (1-Col Stack)</strong>Pour Over</div>
+              <div class="w-box"><strong>Card 2 (1-Col Stack)</strong>Artisan Bakery</div>
+              <div class="w-box"><strong>Card 3 (1-Col Stack)</strong>Botanical Drinks</div>
+            </div>
+            <div class="w-footer">
+              <span>Stacked Footer Columns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>4. Menu &amp; Contact Pages Wireframe — Desktop vs. Mobile</h2>
+      <p class="section-sub">Shows interactive filter tabs, card grids, and the accessible contact/reservation form layout.</p>
+      <div class="wire-pair">
+        <div class="frame">
+          <div class="frame-bar"><span>Desktop Wireframe (menu.html &amp; contact.html)</span><span>1440px</span></div>
+          <div class="frame-body">
+            <div class="w-nav">
+              <span>MALOKA</span>
+              <div class="w-links">
+                <span class="w-pill">Home</span>
+                <span class="w-pill active">Menu</span>
+                <span class="w-pill">Roastery</span>
+                <span class="w-pill">About</span>
+                <span class="w-pill">Contact</span>
+              </div>
+            </div>
+            <div class="w-box">
+              <strong>Filter Bar (Flexbox Wrap)</strong>
+              [All] [Espresso] [Pour Over] [Botanicals] [Bakery]
+            </div>
+            <div class="w-grid-3">
+              <div class="w-box"><strong>Menu Item Card</strong>Price · Notes · Tag</div>
+              <div class="w-box"><strong>Menu Item Card</strong>Price · Notes · Tag</div>
+              <div class="w-box"><strong>Menu Item Card</strong>Price · Notes · Tag</div>
+            </div>
+            <div class="w-grid-2">
+              <div class="w-box"><strong>Contact Info Cards</strong>Address, Opening Hours, Phone, Email</div>
+              <div class="w-box"><strong>Styled Reservation Form</strong>Name, Email, Topic, Date, Message, [Submit Button]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame">
+          <div class="frame-bar"><span>Mobile Wireframe</span><span>375px</span></div>
+          <div class="frame-body">
+            <div class="w-nav">
+              <span>MALOKA</span>
+              <span class="w-pill">✕ Close</span>
+            </div>
+            <div class="w-box">
+              <strong>Slide-Down Mobile Drawer</strong>
+              Home · Menu (Active) · Roastery · About · Contact
+            </div>
+            <div class="w-box"><strong>Horizontal Wrap Filter Pills</strong>[All] [Espresso] [Bakery]</div>
+            <div class="w-box"><strong>Stacked Menu Cards (1-Col)</strong>Full-width readable cards</div>
+            <div class="w-box"><strong>Stacked Contact Form</strong>Full-width inputs with focus states</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
